@@ -1,0 +1,23 @@
+# Dockerfile for integration tests - includes source code and test dependencies
+FROM golang:1.25-alpine
+
+# Install git (required for some Go modules) and other tools
+RUN apk add --no-cache git curl
+
+WORKDIR /app
+
+# Copy go mod files
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy all source code including tests
+COPY . .
+
+# Build the application (for potential use)
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o rootly cmd/go-app/main.go
+
+# Expose the port the app runs on (for health checks)
+EXPOSE 8080
+
+# Default command - can be overridden
+CMD ["./rootly"]

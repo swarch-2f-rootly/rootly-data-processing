@@ -1,0 +1,40 @@
+# Ignore files that shouldn't be included in Docker build context
+
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+README-API.md
+scope.md
+
+# Binary files
+bin/
+*.exe
+rootly
+
+# Development files
+.env
+.env.local
+.env.example
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test files
+*_test.go
+examples/
+
+# Docker files (not needed in context)
+Dockerfile
+docker-compose.yml
+.dockerignore
